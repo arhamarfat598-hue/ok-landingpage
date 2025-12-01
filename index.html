@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EasyFly – Flight Search</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header class="topbar">
+  <h1 class="logo">EasyFly</h1>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-label="Flight Finder">
+  <div class="hero-bg" role="img" aria-label="Airplane window background"></div>
+
+  <div class="hero-box">
+    <h2 class="hero-title">Search Your Next Flight</h2>
+
+    <!-- SINGLE ACCESSIBLE ERROR BOX -->
+    <div id="formError"
+         class="error-box"
+         role="alert"
+         aria-live="assertive"
+         hidden></div>
+
+    <form id="searchForm" novalidate>
+
+      <label for="from">From</label>
+      <input id="from" autocomplete="off" placeholder="City / Airport">
+
+      <label for="to">To</label>
+      <input id="to" autocomplete="off" placeholder="Destination airport">
+
+      <label for="date">Departure date</label>
+      <input id="date" type="date">
+
+      <label for="returnDate">Return date</label>
+      <input id="returnDate" type="date">
+
+      <label for="passengers">Passengers</label>
+      <select id="passengers">
+        <option>1 Passenger</option>
+        <option>2 Passengers</option>
+        <option>3 Passengers</option>
+        <option>4 Passengers</option>
+      </select>
+
+      <button type="submit" id="searchBtn">Search flights</button>
+    </form>
+
+    <div id="searchStatus" class="status" role="status" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="results">
+  <h2>Search Results</h2>
+  <p>Distance & duration from AeroDataBox API — Fare in USD based on distance</p>
+
+  <div id="apiResults"
+       class="result-wrap"
+       role="region"
+       aria-live="polite"
+       tabindex="-1">
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">© 2025 EasyFly · Powered by AeroDataBox API</footer>
+<script src="script.js"></script>
+</body>
+</html>
